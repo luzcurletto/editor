@@ -18911,6 +18911,54 @@ msgstr "项目仍在加载中。加载完成前暂停编辑。"
 msgid "editor.sceneUpgradeNotice.objectsKept"
 msgstr "部分对象无法升级。它们已被隐藏并保留在文件中。"
 
+# English: "Click a wall for a section, or a floor for a plan cut (Alt+C)"
+# Source-Hash: 0e2a8dd838477fcc
+# Review: required
+#: packages/editor/src/components/ui/section-cut-control.tsx
+#, fuzzy
+msgid "editor.sectionCut.armHint"
+msgstr "点击墙体生成剖面，点击楼板生成平面剖切（Alt+C）"
+
+# English: "Cut"
+# Source-Hash: fa4b97d3aa600bcd
+# Review: required
+#: packages/editor/src/components/ui/section-cut-control.tsx
+#, fuzzy
+msgid "editor.sectionCut.cut"
+msgstr "剖切"
+
+# English: "Flip"
+# Source-Hash: bcf5ee2e86d246c3
+# Review: required
+#: packages/editor/src/components/ui/section-cut-control.tsx
+#, fuzzy
+msgid "editor.sectionCut.flip"
+msgstr "反转"
+
+# English: "Click a wall or floor…"
+# Source-Hash: ea30b3db1bf03699
+# Review: required
+#: packages/editor/src/components/ui/section-cut-control.tsx
+#, fuzzy
+msgid "editor.sectionCut.pick"
+msgstr "点击墙体或楼板…"
+
+# English: "Cut position"
+# Source-Hash: 0d27ca79b16c4fb0
+# Review: required
+#: packages/editor/src/components/ui/section-cut-control.tsx
+#, fuzzy
+msgid "editor.sectionCut.position"
+msgstr "剖切位置"
+
+# English: "Remove"
+# Source-Hash: 9469a102f04ea196
+# Review: required
+#: packages/editor/src/components/ui/section-cut-control.tsx
+#, fuzzy
+msgid "editor.sectionCut.remove"
+msgstr "移除"
+
 # Source-Hash: b6e625780ac021d6
 # Review: required
 # AI-Provider: claude-code
