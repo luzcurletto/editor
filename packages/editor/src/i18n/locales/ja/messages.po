@@ -18911,6 +18911,54 @@ msgstr "プロジェクトを読み込み中です。完了するまで編集は
 msgid "editor.sceneUpgradeNotice.objectsKept"
 msgstr "一部のオブジェクトを更新できませんでした。非表示のままファイルに保持されています。"
 
+# English: "Click a wall for a section, or a floor for a plan cut (Alt+C)"
+# Source-Hash: 0e2a8dd838477fcc
+# Review: required
+#: packages/editor/src/components/ui/section-cut-control.tsx
+#, fuzzy
+msgid "editor.sectionCut.armHint"
+msgstr "壁をクリックで断面、床をクリックで平面カット（Alt+C）"
+
+# English: "Cut"
+# Source-Hash: fa4b97d3aa600bcd
+# Review: required
+#: packages/editor/src/components/ui/section-cut-control.tsx
+#, fuzzy
+msgid "editor.sectionCut.cut"
+msgstr "断面"
+
+# English: "Flip"
+# Source-Hash: bcf5ee2e86d246c3
+# Review: required
+#: packages/editor/src/components/ui/section-cut-control.tsx
+#, fuzzy
+msgid "editor.sectionCut.flip"
+msgstr "反転"
+
+# English: "Click a wall or floor…"
+# Source-Hash: ea30b3db1bf03699
+# Review: required
+#: packages/editor/src/components/ui/section-cut-control.tsx
+#, fuzzy
+msgid "editor.sectionCut.pick"
+msgstr "壁または床をクリック…"
+
+# English: "Cut position"
+# Source-Hash: 0d27ca79b16c4fb0
+# Review: required
+#: packages/editor/src/components/ui/section-cut-control.tsx
+#, fuzzy
+msgid "editor.sectionCut.position"
+msgstr "断面の位置"
+
+# English: "Remove"
+# Source-Hash: 9469a102f04ea196
+# Review: required
+#: packages/editor/src/components/ui/section-cut-control.tsx
+#, fuzzy
+msgid "editor.sectionCut.remove"
+msgstr "解除"
+
 # Source-Hash: b6e625780ac021d6
 # Review: required
 # AI-Provider: claude-code

@@ -7600,6 +7600,30 @@ msgstr "Still loading the project. Editing is paused until it finishes."
 msgid "editor.sceneUpgradeNotice.objectsKept"
 msgstr "Some objects could not be upgraded. They are hidden and kept in the file."
 
+#: packages/editor/src/components/ui/section-cut-control.tsx
+msgid "editor.sectionCut.armHint"
+msgstr "Click a wall for a section, or a floor for a plan cut (Alt+C)"
+
+#: packages/editor/src/components/ui/section-cut-control.tsx
+msgid "editor.sectionCut.cut"
+msgstr "Cut"
+
+#: packages/editor/src/components/ui/section-cut-control.tsx
+msgid "editor.sectionCut.flip"
+msgstr "Flip"
+
+#: packages/editor/src/components/ui/section-cut-control.tsx
+msgid "editor.sectionCut.pick"
+msgstr "Click a wall or floor…"
+
+#: packages/editor/src/components/ui/section-cut-control.tsx
+msgid "editor.sectionCut.position"
+msgstr "Cut position"
+
+#: packages/editor/src/components/ui/section-cut-control.tsx
+msgid "editor.sectionCut.remove"
+msgstr "Remove"
+
 #: packages/editor/src/components/ui/sidebar/panels/settings-panel/index.tsx
 msgid "editor.settings.export.includeNodeMetadata"
 msgstr "Include node metadata in GLB"

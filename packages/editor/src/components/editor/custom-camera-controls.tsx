@@ -16,6 +16,7 @@ import {
   useScene,
 } from '@pascal-app/core'
 import {
+  filterSectionHits,
   GRID_LAYER,
   getLevelPresentationY,
   useSceneGroundReplacement,
@@ -43,10 +44,13 @@ import {
   type Camera,
   Euler,
   Matrix4,
+  type Object3D,
   type OrthographicCamera,
   type PerspectiveCamera,
+  Raycaster,
   Sphere,
   Spherical,
+  Vector2,
   Vector3,
 } from 'three'
 import { useSpaceMouseNavigation } from '../../hooks/use-spacemouse-navigation'
@@ -143,6 +147,16 @@ const spaceMouseCamera = new Matrix4()
 const spaceMouseEuler = new Euler()
 /** Mouse/touch orbit speed (camera-controls default 1): slower for precise looks. */
 const ORBIT_ROTATE_SPEED = 0.6
+const orbitRaycaster = new Raycaster()
+const orbitPointer = new Vector2()
+
+// Raycasts reach hidden meshes (pick proxies, hidden levels); the orbit pivots on what is drawn.
+function shownInScene(object: Object3D): boolean {
+  for (let current: Object3D | null = object; current; current = current.parent) {
+    if (!current.visible) return false
+  }
+  return true
+}
 // In 2D-only view the canvas is paused, so the floor plan drives WASD, orbit and
 // top view itself (`floorplan-panel.tsx`) and the camera stands down.
 const planOwnsNavigation = () => visibleScene(useEditor.getState()) === '2d'
@@ -1311,6 +1325,29 @@ export const CustomCameraControls = ({
       clearNavigationCursor()
     }
 
+    // Seen before the controls' own pointerdown, so the orbit that starts pivots on the
+    // surface under the cursor. The camera stays put; only the target moves.
+    const orbitAroundCursor = (event: PointerEvent) => {
+      const controlsImpl = controls.current
+      if (!controlsImpl || planOwnsNavigation()) return
+      const rect = gl.domElement.getBoundingClientRect()
+      orbitPointer.set(
+        ((event.clientX - rect.left) / rect.width) * 2 - 1,
+        -((event.clientY - rect.top) / rect.height) * 2 + 1,
+      )
+      orbitRaycaster.setFromCamera(orbitPointer, camera)
+      orbitRaycaster.layers.set(0)
+      // A section hides what it cuts away; the pivot must not land on it.
+      const hit = filterSectionHits(
+        orbitRaycaster.intersectObjects(scene.children, true),
+        useViewer.getState(),
+      ).find(
+        (candidate) =>
+          (candidate.object as { isMesh?: boolean }).isMesh && shownInScene(candidate.object),
+      )
+      if (hit) controlsImpl.setOrbitPoint(hit.point.x, hit.point.y, hit.point.z)
+    }
+
     const updateConfig = () => {
       if (!controls.current) return
 
@@ -1323,7 +1360,10 @@ export const CustomCameraControls = ({
           ? CameraControlsImpl.ACTION.ZOOM
           : CameraControlsImpl.ACTION.DOLLY
       controls.current.mouseButtons.wheel = wheelAction
-      controls.current.mouseButtons.middle = CameraControlsImpl.ACTION.SCREEN_PAN
+      // Revit: middle drag pans, Shift + middle drag orbits.
+      controls.current.mouseButtons.middle = shift
+        ? CameraControlsImpl.ACTION.ROTATE
+        : CameraControlsImpl.ACTION.SCREEN_PAN
       controls.current.mouseButtons.right = CameraControlsImpl.ACTION.ROTATE
       if (space) {
         controls.current.mouseButtons.left = CameraControlsImpl.ACTION.SCREEN_PAN
@@ -1408,6 +1448,8 @@ export const CustomCameraControls = ({
 
     const onPointerDown = (event: PointerEvent) => {
       if (!(event.target instanceof Node) || !gl.domElement.contains(event.target)) return
+      const shift = keyState.shiftRight || keyState.shiftLeft || event.shiftKey
+      if (event.button === 2 || (event.button === 1 && shift)) orbitAroundCursor(event)
       if (event.button !== 1 && !(event.button === 0 && keyState.space)) return
 
       panPointerId = event.pointerId
@@ -1464,7 +1506,15 @@ export const CustomCameraControls = ({
       clearNavigationCursor()
       cameraDraggingLifecycle.end()
     }
-  }, [beginLocalCameraInteraction, cameraDraggingLifecycle, cameraMode, gl, isFirstPersonMode])
+  }, [
+    beginLocalCameraInteraction,
+    camera,
+    cameraDraggingLifecycle,
+    cameraMode,
+    gl,
+    isFirstPersonMode,
+    scene,
+  ])
 
   const paintIsolationRestore = useRef<{
     position: Vector3

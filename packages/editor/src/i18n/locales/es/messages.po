@@ -18911,6 +18911,48 @@ msgstr "Todavía se está cargando el proyecto. La edición está en pausa hasta
 msgid "editor.sceneUpgradeNotice.objectsKept"
 msgstr "Algunos objetos no se pudieron actualizar. Están ocultos y se conservan en el archivo."
 
+# English: "Click a wall for a section, or a floor for a plan cut (Alt+C)"
+# Source-Hash: 0e2a8dd838477fcc
+# Review: human
+#: packages/editor/src/components/ui/section-cut-control.tsx
+msgid "editor.sectionCut.armHint"
+msgstr "Haz clic en un muro para un corte, o en un piso para una planta (Alt+C)"
+
+# English: "Cut"
+# Source-Hash: fa4b97d3aa600bcd
+# Review: human
+#: packages/editor/src/components/ui/section-cut-control.tsx
+msgid "editor.sectionCut.cut"
+msgstr "Corte"
+
+# English: "Flip"
+# Source-Hash: bcf5ee2e86d246c3
+# Review: human
+#: packages/editor/src/components/ui/section-cut-control.tsx
+msgid "editor.sectionCut.flip"
+msgstr "Invertir"
+
+# English: "Click a wall or floor…"
+# Source-Hash: ea30b3db1bf03699
+# Review: human
+#: packages/editor/src/components/ui/section-cut-control.tsx
+msgid "editor.sectionCut.pick"
+msgstr "Haz clic en un muro o piso…"
+
+# English: "Cut position"
+# Source-Hash: 0d27ca79b16c4fb0
+# Review: human
+#: packages/editor/src/components/ui/section-cut-control.tsx
+msgid "editor.sectionCut.position"
+msgstr "Posición del corte"
+
+# English: "Remove"
+# Source-Hash: 9469a102f04ea196
+# Review: human
+#: packages/editor/src/components/ui/section-cut-control.tsx
+msgid "editor.sectionCut.remove"
+msgstr "Quitar"
+
 # Source-Hash: b6e625780ac021d6
 # Review: required
 # AI-Provider: claude-code

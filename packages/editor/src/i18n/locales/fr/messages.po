@@ -18911,6 +18911,54 @@ msgstr "Le projet est encore en cours de chargement. La modification est suspend
 msgid "editor.sceneUpgradeNotice.objectsKept"
 msgstr "Certains objets n’ont pas pu être mis à jour. Ils sont masqués et conservés dans le fichier."
 
+# English: "Click a wall for a section, or a floor for a plan cut (Alt+C)"
+# Source-Hash: 0e2a8dd838477fcc
+# Review: required
+#: packages/editor/src/components/ui/section-cut-control.tsx
+#, fuzzy
+msgid "editor.sectionCut.armHint"
+msgstr "Cliquez sur un mur pour une coupe, ou sur un sol pour une coupe en plan (Alt+C)"
+
+# English: "Cut"
+# Source-Hash: fa4b97d3aa600bcd
+# Review: required
+#: packages/editor/src/components/ui/section-cut-control.tsx
+#, fuzzy
+msgid "editor.sectionCut.cut"
+msgstr "Coupe"
+
+# English: "Flip"
+# Source-Hash: bcf5ee2e86d246c3
+# Review: required
+#: packages/editor/src/components/ui/section-cut-control.tsx
+#, fuzzy
+msgid "editor.sectionCut.flip"
+msgstr "Inverser"
+
+# English: "Click a wall or floor…"
+# Source-Hash: ea30b3db1bf03699
+# Review: required
+#: packages/editor/src/components/ui/section-cut-control.tsx
+#, fuzzy
+msgid "editor.sectionCut.pick"
+msgstr "Cliquez sur un mur ou un sol…"
+
+# English: "Cut position"
+# Source-Hash: 0d27ca79b16c4fb0
+# Review: required
+#: packages/editor/src/components/ui/section-cut-control.tsx
+#, fuzzy
+msgid "editor.sectionCut.position"
+msgstr "Position de la coupe"
+
+# English: "Remove"
+# Source-Hash: 9469a102f04ea196
+# Review: required
+#: packages/editor/src/components/ui/section-cut-control.tsx
+#, fuzzy
+msgid "editor.sectionCut.remove"
+msgstr "Retirer"
+
 # Source-Hash: b6e625780ac021d6
 # Review: required
 # AI-Provider: claude-code
